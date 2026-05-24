@@ -1,0 +1,261 @@
+---
+
+### 2. Archivo: `styles.css`
+
+```css
+/* VARIABLES DE DISEÑO (Colores corporativos e interactivos) */
+:root {
+    --primary-color: #0056b3;    /* Azul académico */
+    --secondary-color: #d9534f;  /* Acento terracota/rojo suave */
+    --dark-text: #2c3e50;       /* Gris oscuro de alta legibilidad */
+    --light-bg: #f8f9fa;         /* Fondo sutil */
+    --border-color: #e2e8f0;
+}
+
+/* ESTILOS GENERALES */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-text);
+    background-color: var(--light-bg);
+    padding-bottom: 50px;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ENCABEZADO MODERNO */
+header {
+    background-color: #ffffff;
+    border-bottom: 4px solid var(--primary-color);
+    padding: 4px 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 40px;
+}
+
+.header-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    line-height: 1.2;
+}
+
+header .subtitle {
+    font-size: 1.3rem;
+    color: var(--secondary-color);
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+header .location {
+    font-size: 1rem;
+    color: #7f8c8d;
+    margin-top: 5px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-info a {
+    color: var(--dark-text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.contact-info a:hover {
+    color: var(--primary-color);
+}
+
+.academic-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.btn-link {
+    background-color: var(--light-bg);
+    border: 1px solid var(--border-color);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.85rem !important;
+}
+
+.btn-link:hover {
+    background-color: var(--primary-color);
+    color: #fff !important;
+}
+
+/* SECCIONES Y CONTENIDO */
+h2 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+section {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    margin-bottom: 30px;
+}
+
+#profile p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* DISEÑO MULTICOLUMNA RESPONSIVO */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 850px) {
+    .grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.timeline-item {
+    margin-bottom: 25px;
+    border-left: 3px solid var(--secondary-color);
+    padding-left: 15px;
+}
+
+.timeline-item h3 {
+    font-size: 1.15rem;
+    color: var(--dark-text);
+}
+
+.timeline-item .institution {
+    font-weight: 600;
+    color: #34495e;
+}
+
+.timeline-item .date {
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.timeline-item ul {
+    margin-left: 20px;
+    font-size: 0.95rem;
+}
+
+/* GRILLA INFERIOR (HABILIDADES Y EDUCACIÓN) */
+.skills-education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.edu-list {
+    list-style: none;
+}
+
+.edu-list li {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    position: relative;
+    padding-left: 15px;
+}
+
+.edu-list li::before {
+    content: "▪";
+    color: var(--primary-color);
+    position: absolute;
+    left: 0;
+}
+
+/* COMPONENTES DE ETIQUETAS (TAGS) */
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.tag.tech { background-color: #e3f2fd; color: #0d47a1; }
+.tag.soft { background-color: #e8f5e9; color: #1b5e20; }
+.tag.lang { background-color: #fff3e0; color: #e65100; }
+.tag.interest { background-color: #f3e5f5; color: #4a148c; }
+
+/* REGLAS CRUCIALES PARA EXPORTACIÓN E IMPRESIÓN LIMPIA A PDF */
+@media print {
+    body {
+        background-color: #ffffff;
+        color: #000000;
+        font-size: 10pt;
+        padding: 0;
+    }
+    header {
+        border-bottom: 2px solid #000;
+        box-shadow: none;
+        margin-bottom: 20px;
+    }
+    .header-container {
+        padding: 10px 0;
+    }
+    section, .skills-education-grid {
+        padding: 0;
+        box-shadow: none;
+        background: transparent;
+        margin-bottom: 20px;
+    }
+    .grid-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    .tag {
+        border: 1px solid #000;
+        background: transparent !important;
+        color: #000 !important;
+        border-radius: 4px;
+    }
+    .btn-link {
+        display: none; /* Oculta botones interactivos de la web en la impresión */
+    }
+}
